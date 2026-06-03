@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>網頁模方</title>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <h1>網頁模方</h1>
+        <p class="subtitle">復原時六面為吉伊卡哇風格角色拼圖 · 左鍵順時針 · 右鍵逆時針</p>
+      </header>
+
+      <main class="layout">
+        <div id="canvas-wrap" aria-label="3D 魔術方塊"></div>
+
+        <aside class="panel">
+          <section class="stats">
+            <div class="stat">
+              <span class="label">時間</span>
+              <span id="timer" class="value">0.00</span>
+            </div>
+            <div class="stat">
+              <span class="label">步數</span>
+              <span id="move-count" class="value">0</span>
+            </div>
+          </section>
+
+          <section class="actions">
+            <button type="button" id="btn-scramble" class="btn primary">打亂</button>
+            <button type="button" id="btn-reset" class="btn">復原</button>
+            <button type="button" id="btn-undo" class="btn" disabled>上一步</button>
+          </section>
+
+          <section class="faces">
+            <h2>面層</h2>
+            <div class="face-grid" id="face-buttons"></div>
+          </section>
+
+          <section class="help">
+            <h2>操作</h2>
+            <ul>
+              <li>復原狀態：上吉伊、下小八、前烏薩奇、後栗子、右海獺、左飛鼠</li>
+              <li>滑鼠指向貼紙：高亮將轉動的整層</li>
+              <li><strong>左鍵</strong> 順時針 · <strong>右鍵</strong> 逆時針</li>
+              <li><kbd>U</kbd>…<kbd>B</kbd> 順時針 · <kbd>Shift</kbd> + 字母 逆時針</li>
+            </ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
